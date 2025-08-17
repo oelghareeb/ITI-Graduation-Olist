@@ -1,0 +1,23 @@
+{
+  "name": "s3-order_payment-sink-connector",
+  "config": {
+    "connector.class": "io.confluent.connect.s3.S3SinkConnector",
+    "tasks.max": "1",
+    "s3.region": "us-east-1",
+    "topics": "olist.order_payments",
+    "s3.bucket.name": "olist-transactions-raw-data",
+    "aws.access.key.id": "**************",
+    "aws.secret.access.key": "**************",
+    "consumer.override.auto.offset.reset": "earliest",
+    "topics.dir": "order_payments_s3_folder",
+    "flush.size": "100",
+    "rotate.interval.ms": "60000",
+    "format.class": "io.confluent.connect.s3.format.parquet.ParquetFormat",
+    "storage.class": "io.confluent.connect.s3.storage.S3Storage",
+    "partitioner.class": "io.confluent.connect.storage.partitioner.TimeBasedPartitioner",
+    "path.format": "'year'=YYYY/'month'=MM/'day'=dd/'hour'=HH",
+    "locale": "en",
+    "timezone": "UTC",
+    "partition.duration.ms": 3600000
+  }
+}

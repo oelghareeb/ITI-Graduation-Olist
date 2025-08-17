@@ -1,0 +1,22 @@
+{
+  "name": "cassandra-sink-install-connector",
+  "config": {
+    "connector.class": "io.lenses.streamreactor.connect.cassandra.CassandraSinkConnector",
+    "tasks.max": "1",
+    "topics": "olist_payments_installments_windowed",
+
+    "connect.cassandra.contact.points": "cassandra",
+    "connect.cassandra.port": "9042",
+    "connect.cassandra.load.balancing.local.dc": "datacenter1",    
+
+    "connect.cassandra.kcql": "INSERT INTO olist.payment_installments_agg SELECT window_end, payment_type, payment_installments, installment_count FROM olist_payments_installments_windowed PK window_end,payment_type,payment_installments",
+    "insert.mode": "upsert",
+
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+
+    "errors.tolerance": "none",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}

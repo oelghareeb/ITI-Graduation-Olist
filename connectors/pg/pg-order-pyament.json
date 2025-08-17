@@ -1,0 +1,32 @@
+{
+  "name": "postgres-order-pyament-source-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "tasks.max": "1",
+
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "postgres",
+    "database.dbname": "postgres",
+    "database.server.name": "pgserver1",
+
+    "table.include.list": "public.order_payments",
+    "publication.name": "order_pub",
+    "slot.name": "debezium_slot_order_payments",
+    "topic.prefix": "olist",
+      
+    "transforms": "RenameTopic",
+    "transforms.RenameTopic.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.RenameTopic.regex": ".*\\.public\\.(.*)",
+    "transforms.RenameTopic.replacement": "olist.$1",
+
+
+
+    "database.history.kafka.bootstrap.servers": "kafka:29092",
+    "database.history.kafka.topic": "schema-changes.order_payments",
+
+    "decimal.handling.mode": "double"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "cassandra-sink-agg-connector",
+  "config": {
+    "connector.class": "io.lenses.streamreactor.connect.cassandra.CassandraSinkConnector",
+    "tasks.max": "1",
+    "topics": "olist_payments_aggregated_windowed",
+
+    "connect.cassandra.contact.points": "cassandra",
+    "connect.cassandra.port": "9042",
+    "connect.cassandra.load.balancing.local.dc": "datacenter1",
+
+
+    "connect.cassandra.kcql": "INSERT INTO olist.payment_agg SELECT window_end, payment_type, avg_payment_value, max_payment_value, min_payment_value, payment_count, total_payment_value FROM olist_payments_aggregated_windowed PK window_end,payment_type",
+    "insert.mode": "upsert",
+
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+
+    "errors.tolerance": "none",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}
